@@ -58,9 +58,7 @@ body{background:#0B0907;min-height:100vh;display:flex;flex-direction:column;alig
 <sc-if value="{{ noReq }}" hint-placeholder-val="{{ false }}"><span class="mut">{{ L.noNeeds }}</span></sc-if>
 <sc-for list="{{ requests }}" as="r" hint-placeholder-count="4"><button type="button" class="prow" onClick="{{ r.go }}" style="padding: 12px 0; margin: 0; border-top: 1px solid #2E2923; border-radius: 0"><span style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">{{ r.title }}</span><span class="mut">{{ r.detail }}</span></span><span class="pill" style="color: {{ r.tone }}">{{ r.status }}</span></button></sc-for>
 </section>
-<section class="card" style="gap: 10px"><h2 class="h2">{{ L.docs }}</h2><sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><span class="mut">{{ L.noDocs }}</span></sc-if><sc-for list="{{ expiring }}" as="d" hint-placeholder-count="2"><div class="kv"><span>{{ d.label }}</span><span style="color: #E8BE6A; white-space: nowrap">{{ d.when }}</span></div></sc-for></section>
 <section class="card" style="gap: 0"><h2 class="h2" style="margin-bottom: 8px">{{ L.today }}</h2><sc-for list="{{ todayRows }}" as="t" hint-placeholder-count="4"><div class="row"><div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">{{ t.who }}</span><span class="mut">{{ t.time }} · {{ t.what }}</span></div><span class="pill" style="color: {{ t.tone }}">{{ t.status }}</span></div></sc-for></section>
-<button type="button" class="btn" onClick="{{ goActivity }}">{{ L.seeAct }}</button>
 </sc-if>
 
 <sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}">
@@ -76,19 +74,6 @@ body{background:#0B0907;min-height:100vh;display:flex;flex-direction:column;alig
 <button type="button" class="btn gold" onClick="{{ startInvite }}" style="min-height: 56px; border-radius: 16px; font-size: 16px">{{ L.invite }}</button>
 <sc-if value="{{ noGuests }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">{{ L.none }}</p></sc-if>
 <sc-for list="{{ guestRows }}" as="g" hint-placeholder-count="3"><section class="card" style="gap: 12px"><div class="wrap" style="justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 150px; min-width: 0"><span style="font-size: 17px; font-weight: 500; overflow-wrap: anywhere">{{ g.name }}</span><span class="mut">{{ g.when }}</span><span class="mut">{{ g.by }}</span></div><span class="pill" style="color: {{ g.tone }}">{{ g.status }}</span></div><div class="wrap" style="gap: 8px"><sc-if value="{{ g.hasDemo }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn demo" onClick="{{ g.demo }}">{{ g.demoLabel }}</button></sc-if><sc-if value="{{ g.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{ g.cancel }}">{{ L.cancelReq }}</button></sc-if></div></section></sc-for>
-</sc-if>
-
-<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
-<h1 class="h1">{{ L.team }}</h1>
-<p class="mut" style="margin: 0; line-height: 1.5">{{ L.teamNote }}</p>
-<div class="wrap" style="gap: 4px 20px; border-bottom: 1px solid #2E2923"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" class="tab" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="font-size: 15px">{{ t.label }}</button></sc-for></div>
-<sc-if value="{{ tabPeople }}" hint-placeholder-val="{{ true }}">
-<div role="group" aria-label="Filters" style="display: flex; gap: 8px; overflow-x: auto; flex: none; padding-bottom: 4px"><sc-for list="{{ pFilters }}" as="c" hint-placeholder-count="4"><button type="button" class="btn" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="white-space: nowrap; flex: none">{{ c.label }}</button></sc-for></div>
-<sc-if value="{{ noPeople }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">{{ L.none }}</p></sc-if>
-<section class="card" style="padding: 6px 10px; gap: 0"><sc-for list="{{ peopleRows }}" as="p" hint-placeholder-count="6"><button type="button" class="prow" onClick="{{ p.open }}" style="padding: 12px 8px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #2E2923; color: #D2B07A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">{{ p.ini }}</span><span style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500">{{ p.role }}</span><span class="mut">{{ p.company }}</span></span><span class="pill" style="color: {{ p.tone }}">{{ p.status }}</span></button></sc-for></section>
-</sc-if>
-<sc-if value="{{ tabVehicles }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ vehicleRows }}" as="v" hint-placeholder-count="4"><section class="card" style="gap: 12px"><div class="wrap" style="justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500">{{ v.plate }}</span><span class="mut">{{ v.sub }}</span></div><span class="pill" style="color: {{ v.tone }}">{{ v.status }}</span></div><div class="kv"><span class="mut">{{ L.documents }}</span><span style="color: {{ v.docTone }}">{{ v.doc }}</span></div></section></sc-for></sc-if>
-<sc-if value="{{ tabCompanies }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ companyRows }}" as="c" hint-placeholder-count="4"><section class="card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500">{{ c.name }}</span><span class="mut">{{ c.count }}</span></div><button type="button" class="btn" onClick="{{ c.show }}">{{ L.showPeople }}</button></section></sc-for></sc-if>
 </sc-if>
 
 <sc-if value="{{ isDeliveries }}" hint-placeholder-val="{{ false }}">
@@ -108,22 +93,6 @@ body{background:#0B0907;min-height:100vh;display:flex;flex-direction:column;alig
 </div>
 
 <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px 18px; border-top: 1px solid #2E2923; background: #1C1916"><sc-for list="{{ mnavs }}" as="n" hint-placeholder-count="5"><button type="button" class="nav" aria-current="{{ n.cur }}" onClick="{{ n.go }}" style="padding: 0 4px; min-height: 48px; font-size: 13px">{{ n.label }}</button></sc-for></nav>
-
-<sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; justify-content: flex-end">
-<button type="button" aria-label="{{ L.close }}" onClick="{{ closeSheet }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.6)"></button>
-<section role="dialog" aria-label="{{ sel.role }}" style="position: relative; background: #231F1A; border-top: 1px solid #4A4239; border-radius: 24px 24px 0 0; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 16px">
-<div class="wrap" style="gap: 14px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #D2B07A; color: #14110F; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">{{ sel.ini }}</span><div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 22px; font-weight: 500">{{ sel.role }}</h2><span class="mut">{{ sel.company }}</span></div></div>
-<span class="pill" style="color: {{ sel.tone }}; align-self: flex-start">{{ sel.status }}</span>
-<div class="kv"><span class="mut">{{ L.hours }}</span><span style="text-align: end">{{ sel.hours }}</span></div>
-<div class="kv"><span class="mut">{{ L.gates }}</span><span style="text-align: end">{{ L.gatesV }}</span></div>
-<div class="kv"><span class="mut">{{ L.idCard }}</span><span style="color: {{ sel.docTone }}">{{ sel.doc }}</span></div>
-<div class="kv"><span class="mut">{{ L.contract }}</span><span style="color: #9CCBA6">{{ L.valid }}</span></div>
-<div class="kv"><span class="mut">Last seen</span><span style="text-align: end">{{ sel.seen }}</span></div>
-<button type="button" class="btn" onClick="{{ closeSheet }}" style="min-height: 48px">{{ L.close }}</button>
-</section>
-</div>
-</sc-if>
 
 <sc-if value="{{ wizOpen }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="{{ L.invite }}" style="position: absolute; inset: 0; z-index: 9; background: #14110F; display: flex; flex-direction: column; padding: 24px 20px 28px; box-sizing: border-box; gap: 18px; overflow-y: auto">
@@ -336,7 +305,7 @@ renderVals() {
 const s = this.state, set = (o) => this.setState(o);
 const L = {
 portal: 'Owner portal', proto: 'Concept prototype · sample data · nothing is sent or saved', home: 'Home', live: 'Live', liveH: 'Entries and exits, live', lKicker: 'PLOT 12 · LIVE', chartH: 'Entries and exits today, by hour', byTypeH: 'By type', feedH: 'Latest transactions', openLive: 'Open live dashboard', seeAct: 'See all activity', entries: 'Entries', exits: 'Exits', inside: 'inside now', guests: 'Visits', team: 'People and vehicles', deliveries: 'Deliveries', activity: 'Activity',
-search: 'Find a person, plate or visit', noMatch: 'No matches', plot: 'PLOT 12 · WADI SAFAR', plotShort: 'Plot 12', invite: 'Add a visit', book: 'Book a delivery',
+search: 'Find a visit or delivery', noMatch: 'No matches', plot: 'PLOT 12 · WADI SAFAR', plotShort: 'Plot 12', invite: 'Add a visit', book: 'Book a delivery',
 needs: 'In progress', noNeeds: 'Nothing is in progress.', view: 'View', today: 'Today at your plot', date: 'Sunday 20 December', onNow: 'On your plot now', live: 'Live',
 people: 'People', vehicles: 'Vehicles', guestsC: 'Guests', companies: 'Companies', seeOn: 'See who is on site', docs: 'Documents expiring', noDocs: 'All documents are valid.',
 conc: 'Your concierge', concP: 'A named contact at the Wadi Safar team handles anything the portal does not.', concBtn: 'Message the concierge', msgLabel: 'Your message', send: 'Send', cancel: 'Cancel',
@@ -402,8 +371,7 @@ const dSteps = stepList(nFull ? ['You send the full request with vehicle, driver
 const open = (x) => x.status === 'details' || x.status === 'dc';
 const requests = []
 .concat(s.guests.filter(open).map((x) => ({ tag: 'VIS', title: 'Visit · ' + x.name, detail: byText(x.by) + ' · ' + days[x.day] + ' ' + slots[x.slot], status: st(x.status), tone: tone(x.status), go: () => go('guests') })))
-.concat(s.deliveries.filter(open).map((x) => ({ tag: 'DEL', title: 'Delivery · ' + x.what, detail: byText(x.by) + ' · ' + days[x.day] + ' ' + slots[x.slot], status: st(x.status), tone: tone(x.status), go: () => go('deliveries', { df: 'pending' }) })))
-.concat(s.people.filter((x) => x.status === 'review').map((x) => ({ tag: 'NEW', title: 'New worker · ' + x.role, detail: 'Added by ' + x.company, status: st(x.status), tone: tone(x.status), go: () => go('team', { tab: 'people', pf: 'pend', sel: x.id }) })));
+.concat(s.deliveries.filter(open).map((x) => ({ tag: 'DEL', title: 'Delivery · ' + x.what, detail: byText(x.by) + ' · ' + days[x.day] + ' ' + slots[x.slot], status: st(x.status), tone: tone(x.status), go: () => go('deliveries', { df: 'pending' }) })));
 const n = requests.filter((r) => r.status === 'Awaiting DC admin').length;
 const homeH = n === 0 ? 'Good evening. Nothing is waiting on DC admin.' : n === 1 ? 'Good evening. One request is with DC admin.' : 'Good evening. ' + n + ' requests are with DC admin.';
 const todayRows = s.guests.filter((x) => x.day === 0 && x.status !== 'cancelled').map((x) => ({ time: slots[x.slot], who: x.name, what: 'Visit', status: st(x.status), tone: tone(x.status) }))
@@ -420,8 +388,6 @@ const logRows = s.log.filter((a) => s.af === 'all' || a.kind === s.af).map((a) =
 
 const q = s.q.trim().toLowerCase(), has = (x) => String(x).toLowerCase().indexOf(q) >= 0;
 const results = q.length < 2 ? [] : []
-.concat(s.people.filter((x) => has(x.role) || has(x.company)).map((x) => ({ label: x.role, sub: L.people, go: () => go('team', { tab: 'people', pf: 'all', sel: x.id }) })))
-.concat(s.vehicles.filter((x) => has(x.plate)).map((x) => ({ label: x.plate, sub: L.vehicles, go: () => go('team', { tab: 'vehicles' }) })))
 .concat(s.guests.filter((x) => has(x.name)).map((x) => ({ label: x.name, sub: L.guests, go: () => go('guests') })))
 .concat(s.deliveries.filter((x) => has(x.what)).map((x) => ({ label: x.what, sub: L.deliveries, go: () => go('deliveries', { df: 'all' }) }))).slice(0, 6);
 const TY = [['people', 'People', 'BLE card', '#D2B07A'], ['vehicles', 'Vehicles', 'RFID tag', '#7FB6D9'], ['visitors', 'Visitors', 'QR pass', '#9CCBA6'], ['deliveries', 'Deliveries', 'Delivery pass', '#E89070']];
@@ -441,14 +407,14 @@ const vTypes = ['Sedan', 'Pickup', 'Van', 'Bus', 'Truck'];
 
 return {
 L, q: s.q, setQ: (e) => set({ q: e.target.value }), hasQ: q.length >= 2, results, noResults: q.length >= 2 && !results.length, undo, goHome: () => go('home'),
-navs: [['home', L.home], ['live', L.live], ['guests', L.guests], ['team', L.team, L.mPeople], ['deliveries', L.deliveries], ['activity', L.activity]].map((x) => ({ label: x[1], short: x[2] || x[1], cur: s.page === x[0] ? 'page' : 'false', go: () => go(x[0]) })),
+navs: [['home', L.home], ['live', L.live], ['guests', L.guests], ['deliveries', L.deliveries], ['activity', L.activity]].map((x) => ({ label: x[1], short: x[1], cur: s.page === x[0] ? 'page' : 'false', go: () => go(x[0]) })),
 isHome: s.page === 'home', isGuests: s.page === 'guests', isTeam: s.page === 'team', isDeliveries: s.page === 'deliveries', isActivity: s.page === 'activity', isLive: s.page === 'live', goLive: () => go('live'), goActivity: () => go('activity'),
 kpis, totalIn, totalOut, cols, typeBars, feed, noFeed: !feed.length, legend: TY.map((t) => ({ label: t[1], color: t[3] })), liveOn: s.live, liveLabel: s.live ? 'Pause live feed' : 'Resume live feed', toggleLive: () => set({ live: !s.live }), liveState: s.live ? 'Live' : 'Paused', liveTone: s.live ? G : M,
 tFilters: fchips([['all', L.all]].concat(TY.map((t) => [t[0], t[1]])), s.tf, 'tf'), dirFilters: fchips([['all', L.all], ['in', L.entries], ['out', L.exits]], s.dirf, 'dirf'), cmFilters: fchips([['both', 'Both'], ['in', L.entries], ['out', L.exits]], s.cm, 'cm'),
-mnavs: [['home', L.home], ['live', L.live], ['guests', L.guests], ['team', L.mPeople], ['deliveries', L.deliveries]].map((x) => ({ label: x[1], cur: s.page === x[0] ? 'page' : 'false', go: () => go(x[0]) })),
+mnavs: [['home', L.home], ['live', L.live], ['guests', L.guests], ['deliveries', L.deliveries], ['activity', L.activity]].map((x) => ({ label: x[1], cur: s.page === x[0] ? 'page' : 'false', go: () => go(x[0]) })),
 homeH, requests, noReq: !requests.length, todayRows, expiring, noDocs: !expiring.length,
 nPeople: s.people.filter((x) => x.status === 'on').length, nVehicles: s.vehicles.filter((x) => x.status === 'on').length, nGuests: s.guests.filter((x) => x.status === 'on').length,
-goGuests: () => go('guests'), goBook: () => go('deliveries', { bookOpen: true }), goOn: () => go('team', { tab: 'people', pf: 'on' }), goExp: () => go('team', { tab: 'people', pf: 'exp', sel: 2 }),
+goGuests: () => go('guests'), goBook: () => go('deliveries', { bookOpen: true }), 
 msgOpen: s.msgOpen, msgClosed: !s.msgOpen, msg: s.msg, setMsg: (e) => set({ msg: e.target.value }), openMsg: () => set({ msgOpen: true }), closeMsg: () => set({ msgOpen: false, msg: '' }), sendMsg: () => { if (s.msg.trim()) act('message', '', { msgOpen: false, msg: '' }); },
 gModes: modes(g.mode, setG), gHint: gFull ? 'Full: you enter everything and attach the documents now. The request goes straight to DC admin.' : 'Short: two details from you. Your guest adds ID, vehicle and documents by link before DC admin reviews.', gFull,
 gWho: [fld(g, setG, 'name', 'Guest name *'), fld(g, setG, 'mobile', 'Mobile number *', null, 'tel', '05X XXX XXXX')].concat(gFull ? [fld(g, setG, 'email', 'Email *', null, 'email', 'name@example.com'), fld(g, setG, 'idn', 'Identity number *', null, 'text', 'Checked against the blacklist')] : []),
